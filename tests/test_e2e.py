@@ -617,6 +617,17 @@ def main():
               not res.get("isError") and len(imgs) == 2,
               f"images={len(imgs)} error={res.get('isError')}")
 
+        # --- preview keeps the project frame rate ---
+        fps30 = os.path.join(WORK, "fps30.edl.json")
+        c.call("project_create", path=fps30, width=640, height=360, fps=30, overwrite=True)
+        c.call("clip_add", edl=fps30, track="V1", kind="color", color="red", duration=1)
+        txt, err, _ = c.text("preview", edl=fps30, count=1, width=320)
+        rate = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0",
+                               "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0",
+                               os.path.join(WORK, "fps30.preview.mp4")],
+                              capture_output=True, text=True).stdout.strip()
+        check("preview keeps the project fps", not err and rate == "30/1", rate or txt)
+
         # --- render dry_run and output safety ---
         dry_out = os.path.join(WORK, "dry.mp4")
         txt, err, _ = c.text("render", edl=snap, out=dry_out, crf=0,

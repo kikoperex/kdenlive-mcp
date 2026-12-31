@@ -301,7 +301,7 @@ El test end-to-end requiere `ffmpeg`, `ffprobe` y `melt`. Genera medios de prueb
 640x360 en `/tmp/kdenlive-mcp-test` (se puede cambiar con `KD_TEST_DIR`), arranca
 `server.py` y habla JSON-RPC delimitado por líneas por stdio como un cliente real.
 
-La suite tiene 121 comprobaciones y normalmente termina en menos de un minuto. Verifica los esquemas de las herramientas, el
+La suite tiene 122 comprobaciones y normalmente termina en menos de un minuto. Verifica los esquemas de las herramientas, el
 sondeo y escaneo de medios, la edición y el rechazo de solapes, los cambios de perfil y
 pistas, la exportación e importación de `.kdenlive` (incluidos fundidos y ganancia de
 audio), el número y el aspecto de las imágenes de previsualización, la duración y el
