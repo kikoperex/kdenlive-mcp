@@ -42,7 +42,8 @@ def melt_render(project, out, fps=25.0, crf=20, preset="medium", width=None, hei
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     part = out + ".part"
     container = _container(out)
-    cmd = [melt, project]
+    # Without "xml:", melt uses 25 fps when the consumer sets s=, whatever the project says.
+    cmd = [melt, "xml:" + project]
     if start is not None or end is not None:
         cmd += [f"in={media.frames(start or 0.0, fps)}"]
         if end is not None:
@@ -99,7 +100,7 @@ def melt_render(project, out, fps=25.0, crf=20, preset="medium", width=None, hei
 def melt_check(project, timeout=900):
     """Full parse + render into the null consumer. Catches broken XML/graph."""
     melt = media.bin_path("melt", "/usr/bin/melt", "/sbin/melt")
-    rc, _o, err = media.run([melt, project, "-consumer", "null", "progress=0", "real_time=-1"],
+    rc, _o, err = media.run([melt, "xml:" + project, "-consumer", "null", "progress=0", "real_time=-1"],
                             timeout=timeout)
     noise = ("duplicate", "dlopen", "shared object", "swscaler", "current frame",
              "mlt_repository", "deprecated pixel", "could not update timestamps",

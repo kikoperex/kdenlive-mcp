@@ -24,6 +24,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Release workflow supports manual dispatch and verifies that a tag run matches
   `kdenlive_mcp.__version__` before building.
 
+### Fixed
+
+- `preview`, and `render` with an output size, keep the project frame rate.
+  Projects that were not 25 fps came out at 25 fps, or `melt` never exited.
+
 ## [1.0.1] - 2026-11-22
 
 ### Added

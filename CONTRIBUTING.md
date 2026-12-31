@@ -49,7 +49,7 @@ driven by hand or with `echo '{"jsonrpc":"2.0",...}' | python3 server.py`.
 python3 tests/test_e2e.py
 ```
 
-The suite has 121 checks and usually finishes in under a minute. It generates
+The suite has 122 checks and usually finishes in under a minute. It generates
 sample media with ffmpeg, talks to the server over stdio like a real MCP client,
 renders with `melt`, and checks pixels (fades, colour clips, titles, audio mix).
 It prints every check and exits non-zero on failure. CI splits validation in

@@ -288,7 +288,7 @@ The end-to-end test requires `ffmpeg`, `ffprobe` and `melt`. It generates 640x36
 media in `/tmp/kdenlive-mcp-test` (override with `KD_TEST_DIR`), starts `server.py`, and
 speaks newline-delimited JSON-RPC over stdio like a real client.
 
-The suite has 121 checks and usually finishes in under a minute. It verifies tool schemas, media probing/scanning, editing and
+The suite has 122 checks and usually finishes in under a minute. It verifies tool schemas, media probing/scanning, editing and
 overlap rejection, profile/track changes, `.kdenlive` export and import (including fades
 and audio gain), preview image counts and aspect ratio, render duration and sizing, and
 actual pixels (color clip, red clip, fade to black, visible title), plus audio peak,
